@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中間期・決算前 税理士相談メモ作成ツール</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">日本の中小企業・個人事業主向け</p>
+      <h1>中間期・決算前 税理士相談メモ作成ツール</h1>
+      <p class="lead">業績見込み、資金繰り、決算前の確認事項を整理し、税理士や金融機関へ相談するためのMarkdownメモを作成します。</p>
+      <div class="notice">
+        <strong>専門家確認のお願い</strong>
+        <p>本ツールは税務判断、申告書類作成、個別税額計算、節税提案を行いません。具体的な税務上の取扱いは税理士等の専門家へご相談ください。入力データは外部送信されません。</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-layout">
+    <form id="readinessForm" class="form-area">
+      <section class="panel">
+        <h2>1. 基本情報</h2>
+        <div class="grid">
+          <label>会社名<input id="companyName" type="text" autocomplete="organization"></label>
+          <label>業種<input id="industry" type="text"></label>
+          <label>決算月<input id="closingMonth" type="text" placeholder="例：3月"></label>
+          <label>区分
+            <select id="businessType">
+              <option value="">未選択</option>
+              <option>法人</option>
+              <option>個人事業主</option>
+            </select>
+          </label>
+          <label>顧問税理士の有無
+            <select id="hasTaxAccountant">
+              <option value="">未選択</option>
+              <option>あり</option>
+              <option>なし</option>
+              <option>検討中</option>
+            </select>
+          </label>
+          <label>月次試算表の作成状況
+            <select id="monthlyTrialBalance">
+              <option value="">未選択</option>
+              <option>毎月作成している</option>
+              <option>数か月遅れている</option>
+              <option>決算時にまとめている</option>
+              <option>確認中</option>
+            </select>
+          </label>
+          <label class="wide">現在の会計入力状況<textarea id="accountingStatus" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. 業績見込み</h2>
+        <div class="grid">
+          <label>今期売上見込み<input id="currentSales" type="number" min="0" inputmode="numeric"></label>
+          <label>今期粗利見込み<input id="currentGrossProfit" type="number" min="0" inputmode="numeric"></label>
+          <label>販売管理費見込み<input id="sgaEstimate" type="number" min="0" inputmode="numeric"></label>
+          <label>営業利益見込み<input id="operatingProfit" type="number" inputmode="numeric"></label>
+          <label>前年売上<input id="previousSales" type="number" min="0" inputmode="numeric"></label>
+          <label>前年営業利益<input id="previousOperatingProfit" type="number" inputmode="numeric"></label>
+          <label class="wide">大口売上予定<textarea id="largeSalesPlan" rows="3"></textarea></label>
+          <label class="wide">大口支出予定<textarea id="largeExpensePlan" rows="3"></textarea></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>3. 資金繰り確認</h2>
+        <div class="grid">
+          <label>現預金残高<input id="cashBalance" type="number" min="0" inputmode="numeric"></label>
+          <label>月間固定費<input id="monthlyFixedCost" type="number" min="0" inputmode="numeric"></label>
+          <label>借入金返済月額<input id="monthlyLoanRepayment" type="number" min="0" inputmode="numeric"></label>
+          <label class="wide">今後3か月の大口支払予定<textarea id="largePaymentsNext3Months" rows="3"></textarea></label>
+          <label>納税資金の準備状況
+            <select id="taxPaymentReserve">
+              <option value="">未選択</option>
+              <option>準備済み</option>
+              <option>一部準備中</option>
+              <option>これから確認</option>
+              <option>税理士へ確認予定</option>
+            </select>
+          </label>
+          <label>金融機関への相談予定
+            <select id="bankConsultationPlan">
+              <option value="">未選択</option>
+              <option>予定あり</option>
+              <option>必要に応じて検討</option>
+              <option>予定なし</option>
+              <option>未定</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>4. 決算前確認チェックリスト</h2>
+        <p class="section-note">各項目は、税理士へ確認するための材料として整理するものです。税務上の取扱いは専門家へご相談ください。</p>
+        <div id="checklist" class="checklist"></div>
+      </section>
+
+      <section class="panel">
+        <h2>5. 自由記入欄</h2>
+        <div class="grid">
+          <label class="wide">税理士に相談したいこと<textarea id="taxAccountantQuestions" rows="4"></textarea></label>
+          <label class="wide">金融機関に相談したいこと<textarea id="bankQuestions" rows="4"></textarea></label>
+          <label class="wide">経営上気になっていること<textarea id="managementConcerns" rows="4"></textarea></label>
+          <label class="wide">今後予定している投資・採用・借入<textarea id="futurePlans" rows="4"></textarea></label>
+        </div>
+      </section>
+
+      <section class="actions panel">
+        <h2>メモ作成</h2>
+        <div class="button-row">
+          <button type="button" data-memo="tax">税理士相談メモを作成</button>
+          <button type="button" data-memo="management">経営者向け確認メモを作成</button>
+          <button type="button" data-memo="bank">金融機関相談メモを作成</button>
+        </div>
+        <div class="button-row secondary">
+          <button type="button" id="copyMarkdown">クリップボードへコピー</button>
+          <button type="button" id="downloadMarkdown">.mdファイルとしてダウンロード</button>
+          <button type="reset" id="resetForm">入力内容のリセット</button>
+        </div>
+        <p id="statusMessage" class="status" aria-live="polite"></p>
+      </section>
+    </form>
+
+    <aside class="output-area">
+      <section class="panel sticky-output">
+        <h2>Markdown出力</h2>
+        <textarea id="markdownOutput" rows="24" readonly placeholder="作成ボタンを押すと、ここにMarkdown形式のメモが表示されます。"></textarea>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>MIT License / 外部通信なし / 相談前の情報整理を目的としたOSSツール</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
